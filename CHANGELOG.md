@@ -4,9 +4,28 @@ All notable changes to `phil/monitoring-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.1.2-alpha - 2026-12-01
+
+An alert without an admin recipient on the email or sms channel is logged. See
+[Heartbeats](doc/heartbeats.md#the-alerts).
+
+### Fixed
+
+- `DeadManSwitch` takes the admin recipients from the `AdminRecipientsProviderInterface` alias, injected apart from
+  the notifier, and logs a warning when an alert on the email or sms channel has no admin recipient: a notifier
+  decorated by a class that does not implement the interface sent the alerts to no one on the email channel, without
+  trace. The provider is dropped when the decorated service does not implement the interface.
+
+### Changed
+
+- The development requirements ask for the latest minor of each dependency (`doctrine/dbal` 4.6, `twig/twig` 3.31,
+  `league/flysystem` 3.36, `league/flysystem-memory` 3.31).
+- The development requirements take `twig/twig` 3.31.1 or later, which fixes the advisories of its sandbox published on
+  2026-11-24.
+
 ## 0.1.1-alpha - 2026-11-18
 
-The next version is 0.1.1-alpha: the lock of an alert is renewed and checked before the notification and before the
+The lock of an alert is renewed and checked before the notification and before the
 mark. See [Heartbeats](doc/heartbeats.md#lock-lifetime).
 
 ### Fixed
