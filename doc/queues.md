@@ -62,5 +62,50 @@ none. `queues.enabled: false` removes the page and the queues altogether.
 
 ## Its layout
 
-The page extends `queues.layout`, which defines the blocks `title` and `content`. The bundle's own layout is a plain
-page; give the layout of the application's back office to have the page inside it, with its navigation and its styles.
+Outside an EasyAdmin back office, the page extends `queues.layout`, which defines the blocks `title` and `content`. The
+bundle's own layout is a plain page that asks robots not to index it; give the layout of the application's back office
+to have the page inside it, with its navigation and its styles. On an EasyAdmin dashboard, `queues.layout` is not used:
+see below.
+
+The page also receives `routes`, the route name of each action by `index`, `retry` and `remove`: the bundle's, or the
+dashboard's. A page the application overrides in `templates/bundles/PhilMonitoringBundle/` posts its forms through it,
+so that they stay on the dashboard in a back office.
+
+## Its language
+
+The page's texts and the label of its menu link are in the `phil_monitoring` domain, in English and French; the
+translator gives them in the request's locale. An application translates them into another language with a catalog
+`translations/phil_monitoring.<locale>.php` of its own, or changes one of them by redefining its key. Without the
+translation component, the page shows the keys.
+
+## In an EasyAdmin back office
+
+With EasyAdminBundle (5.11.2 or later) registered, the bundle grafts the same page on every dashboard through
+`#[AdminRoute]`, with the same role, token, answers and forms. EasyAdmin names its routes after the dashboard's:
+
+| Route under the dashboard `admin` | Path under the dashboard's | Same action as |
+|---|---|---|
+| `admin_queues_index` | `/queues` | `phil_monitoring_queues` |
+| `admin_queues_retry` | `/queues/{transport}/{id}/retry` | `phil_monitoring_queues_retry` |
+| `admin_queues_remove` | `/queues/{transport}/{id}/remove` | `phil_monitoring_queues_remove` |
+
+On these routes the page renders in `@PhilMonitoring/easyadmin/layout.html.twig`, inside the dashboard's menu and
+theme: the page's `title` becomes the page title and its `content` EasyAdmin's `main` block; the page keeps its own
+heading, so EasyAdmin's content header is left out. Its forms and the redirection after an action stay on the routes of
+the same dashboard. Importing `config/routes/queues.php` is then optional: without EasyAdmin, or for a page outside the
+back office, the bundle's routes work as before.
+
+The dashboard's menu links to the page:
+
+```php
+use Phil\MonitoringBundle\Infrastructure\EasyAdmin\MonitoringAdmin;
+
+public function configureMenuItems(): iterable
+{
+    yield MonitoringAdmin::menuItem();
+}
+```
+
+`MonitoringAdmin::menuItem()` gives a `MenuItem::linkTo()` on the controller's `index` action, labelled `menu.queues`
+of the `phil_monitoring` domain with the icon `fa fa-layer-group` unless given others. Cover the dashboard's path with the firewall,
+as for any page of the back office; the page and its actions still check `queues.role`.
