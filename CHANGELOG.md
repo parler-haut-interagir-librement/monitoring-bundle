@@ -6,6 +6,23 @@ All notable changes to `phil/monitoring-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.5.0-alpha - 2026-12-18
+
+### Added
+
+- `phil:monitoring:health --format=json` writes the report of the detailed view: the status, when it was checked
+  and each check; the exit code is unchanged.
+- A Symfony AI Mate extension, through `extra.ai-mate` of `composer.json`: the tool `phil-monitoring-health` gives a
+  coding agent that report, run by the application's console. `symfony/ai-mate` is suggested, 1.0 beta or later. See
+  `doc/health-checks.md`.
+
+### Security
+
+- Refuses `symfony/routing` and `symfony/security-core` before 8.2.2 when installed: the package runs them when the
+  application has them, and the security releases of Symfony of 2026-12-16 fix the advisories on the earlier versions,
+  which are no longer accepted. The advisories fixed: `symfony/routing` `CVE-2026-149619`, `CVE-2026-149620` and
+  `CVE-2026-149621`; `symfony/security-core` `CVE-2026-149612`, `CVE-2026-151742` and `CVE-2026-149627`.
+
 ## 0.4.1-alpha - 2026-12-16
 
 ### Security

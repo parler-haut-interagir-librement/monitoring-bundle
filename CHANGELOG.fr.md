@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=420f028fe9e3467c35be545b831293638c36379d2a4bb5d59a1fc5fd9a5b762e -->
+<!-- phil-dev source-sha256=c5721063fb08abcb615be802734cb5cd8aae3959a4a469c76361b6a8abc6616a -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,24 @@
 Tous les changements notables de `phil/monitoring-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.5.0-alpha - 2026-12-18
+
+### Ajouté
+
+- `phil:monitoring:health --format=json` écrit le rapport de la vue détaillée : l'état, le moment de la vérification
+  et chaque vérification ; le code de sortie est inchangé.
+- Une extension de Symfony AI Mate, par l'`extra.ai-mate` de `composer.json` : l'outil `phil-monitoring-health`
+  donne ce rapport à un agent de code, exécuté par la console de l'application. `symfony/ai-mate` est suggéré, 1.0 bêta
+  ou plus récente. Voir `doc/health-checks.md`.
+
+### Sécurité
+
+- Refuse `symfony/routing` et `symfony/security-core` avant la 8.2.2 quand ils sont installés : le paquet s'en sert à
+  l'exécution quand l'application les a, et les versions de sécurité de Symfony du 2026-12-16 corrigent les avis sur les
+  versions antérieures, qui ne sont plus acceptées. Les avis corrigés : `symfony/routing` `CVE-2026-149619`,
+  `CVE-2026-149620` et `CVE-2026-149621` ; `symfony/security-core` `CVE-2026-149612`, `CVE-2026-151742` et
+  `CVE-2026-149627`.
 
 ## 0.4.1-alpha - 2026-12-16
 

@@ -1,5 +1,7 @@
-<!-- phil-dev source-sha256=bf1c055458aa82f3ad5b41a32f55fa8c08781b909461a56a318090cb4988366f -->
+<!-- phil-dev source-sha256=dac40a7faaf7a09d944f321be25d8afcb98c12f5d022aa0c9f1ab0de132cd101 -->
 # phil/monitoring-bundle
+
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/parler-haut-interagir-librement/monitoring-bundle/badge)](https://scorecard.dev/viewer/?uri=github.com/parler-haut-interagir-librement/monitoring-bundle)
 
 **La surveillance d'un site Symfony : sa santé, un mode maintenance, les battements de cœur de ses tâches planifiées et
 ses files d'attente Messenger.**
@@ -88,7 +90,7 @@ bin/console phil:monitoring:maintenance enable --retry-after=600
 
 ## Prérequis
 
-PHP 8.5 ou plus récent et Symfony 8.2 ou plus récent. `doctrine/dbal`, `league/flysystem`, `symfony/scheduler`,
+PHP 8.5 ou plus récent et Symfony 8.2.2 ou plus récent. `doctrine/dbal`, `league/flysystem`, `symfony/scheduler`,
 `symfony/routing`, `twig/twig`, `symfony/security-core` et `symfony/security-csrf` — chacun seulement pour la partie
 qui l'utilise.
 
