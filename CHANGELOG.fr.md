@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=247e0d5453c43311ad0745eefeb7ee21b24ac03a34ec77a5ccc2fb82336c6df0 -->
+<!-- phil-dev source-sha256=a4424d3845ab380b58dcb2e03f17ab8fc2e61b3703e2dbc02ff644db73c889b2 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,27 @@
 Tous les changements notables de `phil/monitoring-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.6.0-alpha - 2026-12-26
+
+### Ajouté
+
+- `queue_wait.<transport>.max_age` : la vérification `messenger_wait.<transport>` est aussi dégradée quand son plus
+  ancien message dû a été envoyé il y a plus de `max_age` secondes, à côté de `max_delay` ; `QueueWaitCheck` le reçoit
+  en quatrième argument. Voir [Files Messenger](doc/fr/queues.md#lattente).
+- `queue_wait.<transport>.redeliver_timeout`, 3600 secondes par défaut comme dans Messenger : donnez-lui la valeur du
+  transport quand celle-ci est changée. `DoctrineQueueWaitReader` le reçoit en cinquième argument.
+
+### Modifié
+
+- Les dépendances de développement nomment `phil/bench`, qui exécute les bancs d'essai.
+
+### Corrigé
+
+- Un message laissé par un *worker* arrêté compte de nouveau dans l'attente de son transport une fois
+  `redeliver_timeout` écoulé, quand Messenger le livre de nouveau : il était écarté jusqu'à son retrait, et la page
+  pouvait montrer un message et `no message due` pour le même transport. Son retard compte à partir de la fin du délai,
+  son âge à partir de son envoi.
 
 ## 0.5.1-alpha - 2026-12-22
 
