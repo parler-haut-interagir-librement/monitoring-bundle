@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=a4424d3845ab380b58dcb2e03f17ab8fc2e61b3703e2dbc02ff644db73c889b2 -->
+<!-- phil-dev source-sha256=22bb93ba82da51f211f5df6b187714e4403a32262e96e42de3dbbc12e0f66808 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,18 @@
 Tous les changements notables de `phil/monitoring-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.6.1-alpha - 2026-12-29
+
+### Corrigé
+
+- Les pages n'ont plus de style écrit dans leur code, qu'une politique de sécurité du contenu stricte refusait : leur
+  apparence vient de `public/monitoring.css`, que `assets:install` publie.
+- Les pages suivent le thème sombre de la personne, et une longue adresse se coupe au lieu d'élargir une page de 320
+  pixels.
+- Un tableau large défile dans son propre cadre, que le clavier atteint, au lieu d'élargir la page.
+- La réponse de maintenance, en JSON, en page ou en texte brut, porte `Vary: Accept`, pour qu'un cache garde les formes
+  à part.
 
 ## 0.6.0-alpha - 2026-12-26
 
